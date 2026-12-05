@@ -24,4 +24,5 @@ public class CriarAdministrador {
             System.out.println("Erro: " + e.getMessage());
         }
     }
+    
 }

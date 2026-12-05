@@ -45,4 +45,8 @@ public class Categoria {
     public void setAtiva(boolean ativa) {
         this.ativa = ativa;
     }
+    @Override
+    public String toString() {
+        return nome;
+    }
 }

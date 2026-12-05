@@ -64,6 +64,10 @@ public class Pergunta {
     public List<Alternativa> getAlternativas() {
         return alternativas;
     }
+    
+    public void setAlternativas(List<Alternativa> alternativas) {
+        this.alternativas = alternativas;
+    }
 
     public void adicionarAlternativa(Alternativa alternativa) {
         alternativas.add(alternativa);
