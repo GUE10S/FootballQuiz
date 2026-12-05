@@ -68,7 +68,7 @@ O administrador pode realizar operações de cadastro, consulta, alteração e e
 
 A conta administrativa deve estar cadastrada previamente no banco de dados. O cadastro de jogadores disponível na tela inicial não cria contas de administrador.
 
-Para facilitar os testes, utilize a conta administrativa já preparada:
+Para facilitar os testes, utilize a conta administrativa preparada para o projeto:
 
 E-mail: admin@footballquiz.com
 Senha: Admin123!
@@ -111,3 +111,46 @@ O sistema utiliza tratamento de exceções para lidar com possíveis falhas dura
 - Validações: verificações são realizadas para evitar operações inválidas, como iniciar uma partida sem perguntas suficientes ou responder sem selecionar uma alternativa.
 
 Esses mecanismos ajudam a evitar interrupções inesperadas e contribuem para o funcionamento correto do sistema.
+
+10. INSTRUÇÕES PARA EXECUÇÃO
+
+REQUISITOS
+- Java JDK instalado.
+- NetBeans instalado.
+- XAMPP instalado.
+- MySQL em funcionamento.
+
+CONFIGURAÇÃO DO BANCO DE DADOS
+
+1. Abra o XAMPP Control Panel.
+2. Inicie o serviço MySQL.
+3. Acesse o phpMyAdmin pelo navegador.
+4. Importe o arquivo database/football.quiz.sql, disponível na pasta do projeto.
+5. O script cria a estrutura do banco de dados e insere os registros necessários para o funcionamento do sistema.
+
+CONFIGURAÇÃO DA CONEXÃO
+
+A conexão com o banco de dados é configurada na classe util.Conexao.
+
+Caso necessário, ajuste o endereço do servidor, a porta, o nome do banco de dados, o usuário e a senha de acordo com a configuração local do MySQL.
+
+O banco de dados utilizado pelo projeto se chama football_quiz.
+
+EXECUÇÃO DO SISTEMA
+
+1. Abra o NetBeans.
+2. Selecione a opção para abrir um projeto existente.
+3. Localize e abra a pasta FootballQuiz.
+4. Verifique se a conexão com o MySQL está configurada corretamente.
+5. Execute o projeto utilizando a classe view.TelaLogin como classe principal.
+
+TESTES
+
+Para testar as funcionalidades de jogador, utilize a opção de cadastro disponível na tela inicial e crie uma conta.
+
+Para testar as funcionalidades administrativas, utilize:
+
+E-mail: admin@footballquiz.com
+Senha: Admin123!
+
+A conta administrativa precisa estar cadastrada no banco de dados. Caso não esteja disponível após a importação do script, será necessário cadastrá-la antes de realizar o login administrativo.
