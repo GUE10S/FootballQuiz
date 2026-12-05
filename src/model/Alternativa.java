@@ -1,3 +1,4 @@
+
 package model;
 
 public class Alternativa {
@@ -10,6 +11,10 @@ public class Alternativa {
         this.id = id;
         this.texto = texto;
         this.correta = correta;
+    }
+
+    public boolean validar() {
+        return texto != null && !texto.trim().isEmpty();
     }
 
     public int getId() {
@@ -34,5 +39,10 @@ public class Alternativa {
 
     public void setCorreta(boolean correta) {
         this.correta = correta;
+    }
+
+    @Override
+    public String toString() {
+        return texto;
     }
 }

@@ -1,3 +1,4 @@
+
 package model;
 
 public class RespostaPartida {
@@ -12,8 +13,19 @@ public class RespostaPartida {
         this.id = id;
         this.pergunta = pergunta;
         this.alternativaSelecionada = alternativaSelecionada;
-        this.acertou = acertou;
-        this.pontosObtidos = pontosObtidos;
+        this.acertou = acertou && alternativaSelecionada != null;
+        this.pontosObtidos = this.acertou ? Math.max(0, pontosObtidos) : 0;
+    }
+
+    public RespostaPartida(int id, Pergunta pergunta, Alternativa alternativaSelecionada, int pontosPorAcerto) {
+        this(
+            id,
+            pergunta,
+            alternativaSelecionada,
+            alternativaSelecionada != null && alternativaSelecionada.isCorreta(),
+            alternativaSelecionada != null && alternativaSelecionada.isCorreta()
+                ? pontosPorAcerto : 0
+        );
     }
 
     public int getId() {
@@ -38,6 +50,11 @@ public class RespostaPartida {
 
     public void setAlternativaSelecionada(Alternativa alternativaSelecionada) {
         this.alternativaSelecionada = alternativaSelecionada;
+
+        if (alternativaSelecionada == null) {
+            acertou = false;
+            pontosObtidos = 0;
+        }
     }
 
     public boolean isAcertou() {
@@ -45,7 +62,11 @@ public class RespostaPartida {
     }
 
     public void setAcertou(boolean acertou) {
-        this.acertou = acertou;
+        this.acertou = acertou && alternativaSelecionada != null;
+
+        if (!this.acertou) {
+            pontosObtidos = 0;
+        }
     }
 
     public int getPontosObtidos() {
@@ -53,6 +74,6 @@ public class RespostaPartida {
     }
 
     public void setPontosObtidos(int pontosObtidos) {
-        this.pontosObtidos = pontosObtidos;
+        this.pontosObtidos = acertou ? Math.max(0, pontosObtidos) : 0;
     }
 }

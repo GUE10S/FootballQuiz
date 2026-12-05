@@ -13,11 +13,13 @@ public class TelaAdministrador extends javax.swing.JFrame {
     /**
      * Creates new form TelaAdministrador
      */
+    private model.Administrador administrador;
     public TelaAdministrador() {
         initComponents();
     }
     public TelaAdministrador(model.Administrador administrador) {
         initComponents();
+        this.administrador = administrador;
         lblBoasVindas.setText("Bem-vindo, " + administrador.getNome() + "!");
     }
 

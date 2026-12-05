@@ -1,6 +1,8 @@
+
 package model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Pergunta {
@@ -19,6 +21,43 @@ public class Pergunta {
         this.dificuldade = dificuldade;
         this.ativa = ativa;
         this.alternativas = new ArrayList<>();
+    }
+
+    public boolean validarAlternativas() {
+        if (alternativas.size() != 4) {
+            return false;
+        }
+
+        int corretas = 0;
+
+        for (Alternativa alternativa : alternativas) {
+            if (alternativa == null || alternativa.getTexto() == null
+                    || alternativa.getTexto().trim().isEmpty()) {
+                return false;
+            }
+
+            if (alternativa.isCorreta()) {
+                corretas++;
+            }
+        }
+
+        return corretas == 1;
+    }
+
+    public Alternativa getAlternativaCorreta() {
+        for (Alternativa alternativa : alternativas) {
+            if (alternativa != null && alternativa.isCorreta()) {
+                return alternativa;
+            }
+        }
+
+        return null;
+    }
+
+    public boolean verificarResposta(Alternativa alternativa) {
+        return alternativa != null
+                && alternativa.isCorreta()
+                && alternativas.contains(alternativa);
     }
 
     public int getId() {
@@ -62,14 +101,18 @@ public class Pergunta {
     }
 
     public List<Alternativa> getAlternativas() {
-        return alternativas;
+        return Collections.unmodifiableList(alternativas);
     }
-    
+
     public void setAlternativas(List<Alternativa> alternativas) {
-        this.alternativas = alternativas;
+        this.alternativas = alternativas == null
+                ? new ArrayList<>()
+                : new ArrayList<>(alternativas);
     }
 
     public void adicionarAlternativa(Alternativa alternativa) {
-        alternativas.add(alternativa);
+        if (alternativa != null) {
+            alternativas.add(alternativa);
+        }
     }
 }

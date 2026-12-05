@@ -1,8 +1,10 @@
+
 package model;
 
 import interfaces.Pontuavel;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Partida implements Pontuavel {
@@ -47,7 +49,22 @@ public class Partida implements Pontuavel {
         return acertos * pontosPorAcerto;
     }
 
+    public int getPontuacao() {
+        return calcularPontuacao();
+    }
+
     public void adicionarResposta(RespostaPartida resposta) {
+        if (resposta == null || resposta.getPergunta() == null || dataFim != null) {
+            return;
+        }
+
+        for (RespostaPartida existente : respostas) {
+            if (existente.getPergunta() != null
+                    && existente.getPergunta().getId() == resposta.getPergunta().getId()) {
+                return;
+            }
+        }
+
         respostas.add(resposta);
 
         if (resposta.isAcertou()) {
@@ -58,7 +75,9 @@ public class Partida implements Pontuavel {
     }
 
     public void finalizar() {
-        dataFim = LocalDateTime.now();
+        if (dataFim == null) {
+            dataFim = LocalDateTime.now();
+        }
     }
 
     public int getId() {
@@ -109,7 +128,11 @@ public class Partida implements Pontuavel {
         return erros;
     }
 
+    public int getTotalPerguntas() {
+        return respostas.size();
+    }
+
     public List<RespostaPartida> getRespostas() {
-        return respostas;
+        return Collections.unmodifiableList(respostas);
     }
 }
